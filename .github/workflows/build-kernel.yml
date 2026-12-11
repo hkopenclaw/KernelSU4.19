@@ -98,6 +98,7 @@ jobs:
         echo "CONFIG_KALLSYMS_ALL=y" >> arch/${{ env.ARCH }}/configs/${{ env.KERNEL_CONFIG }}
         echo "CONFIG_DEBUG_INFO=n" >> arch/${{ env.ARCH }}/configs/${{ env.KERNEL_CONFIG }}
         echo "CONFIG_KERNEL_GZIP=y" >> arch/${{ env.ARCH }}/configs/${{ env.KERNEL_CONFIG }}
+        sed -i 's/CONFIG_KPROBES=y/CONFIG_KPROBES=n/g' arch/${{ env.ARCH }}/configs/${{ env.KERNEL_CONFIG }} || true
         make O=out ARCH=${{ env.ARCH }} ${{ env.KERNEL_CONFIG }}
         yes "" | make O=out ARCH=${{ env.ARCH }} oldconfig
 
