@@ -112,9 +112,9 @@ jobs:
         export CROSS_COMPILE_ARM32=arm-linux-gnueabi-
         make ARCH=${{ env.ARCH }} scripts_basic CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-
         if [ "${{ env.ENABLE_CCACHE }}" = "true" ]; then
-          make -j$(nproc --all) ARCH=${{ env.ARCH }} CC="ccache gcc" Image.gz CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-
+          make -j$(nproc --all) ARCH=${{ env.ARCH }} CC="ccache gcc" Image.gz-dtb CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-
         else
-          make -j$(nproc --all) ARCH=${{ env.ARCH }} CC=gcc Image.gz CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-
+          make -j$(nproc --all) ARCH=${{ env.ARCH }} CC=gcc Image.gz-dtb CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-
         fi
 
     - name: Check kernel output
