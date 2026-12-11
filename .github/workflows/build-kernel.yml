@@ -94,6 +94,7 @@ jobs:
         echo "CONFIG_KALLSYMS_ALL=y" >> arch/${{ env.ARCH }}/configs/${{ env.KERNEL_CONFIG }}
         echo "CONFIG_DEBUG_INFO=n" >> arch/${{ env.ARCH }}/configs/${{ env.KERNEL_CONFIG }}
         echo "CONFIG_KERNEL_GZIP=y" >> arch/${{ env.ARCH }}/configs/${{ env.KERNEL_CONFIG }}
+        make ARCH=${{ env.ARCH }} ${{ env.KERNEL_CONFIG }}
         yes "" | make ARCH=${{ env.ARCH }} oldconfig
 
     - name: Setup ccache
