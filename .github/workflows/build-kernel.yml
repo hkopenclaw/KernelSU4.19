@@ -20,21 +20,21 @@ jobs:
     - name: Read configuration
       run: |
         CONFIG_ENV=config.properties
-        echo "KERNEL_SOURCE=$(grep -w "KERNEL_SOURCE" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "KERNEL_SOURCE_BRANCH=$(grep -w "KERNEL_SOURCE_BRANCH" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "KERNEL_CONFIG=$(grep -w "KERNEL_CONFIG" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "KERNEL_IMAGE_NAME=$(grep -w "KERNEL_IMAGE_NAME" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "ARCH=$(grep -w "ARCH" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "ENABLE_GCC_ARM64=$(grep -w "ENABLE_GCC_ARM64" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "ENABLE_GCC_ARM32=$(grep -w "ENABLE_GCC_ARM32" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "ENABLE_KERNELSU=$(grep -w "ENABLE_KERNELSU" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "KERNELSU_SOURCE=$(grep -w "KERNELSU_SOURCE" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "KERNELSU_BRANCH=$(grep -w "KERNELSU_BRANCH" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "DISABLE_LTO=$(grep -w "DISABLE_LTO" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "DISABLE_CC_WERROR=$(grep -w "DISABLE_CC_WERROR" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "ADD_KPROBES_CONFIG=$(grep -w "ADD_KPROBES_CONFIG" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "ENABLE_CCACHE=$(grep -w "ENABLE_CCACHE" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
-        echo "REMOVE_UNUSED_PACKAGES=$(grep -w "REMOVE_UNUSED_PACKAGES" $CONFIG_ENV | head -n 1 | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "KERNEL_SOURCE=$(grep "^KERNEL_SOURCE=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "KERNEL_SOURCE_BRANCH=$(grep "^KERNEL_SOURCE_BRANCH=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "KERNEL_CONFIG=$(grep "^KERNEL_CONFIG=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "KERNEL_IMAGE_NAME=$(grep "^KERNEL_IMAGE_NAME=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "ARCH=$(grep "^ARCH=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "ENABLE_GCC_ARM64=$(grep "^ENABLE_GCC_ARM64=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "ENABLE_GCC_ARM32=$(grep "^ENABLE_GCC_ARM32=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "ENABLE_KERNELSU=$(grep "^ENABLE_KERNELSU=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "KERNELSU_SOURCE=$(grep "^KERNELSU_SOURCE=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "KERNELSU_BRANCH=$(grep "^KERNELSU_BRANCH=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "DISABLE_LTO=$(grep "^DISABLE_LTO=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "DISABLE_CC_WERROR=$(grep "^DISABLE_CC_WERROR=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "ADD_KPROBES_CONFIG=$(grep "^ADD_KPROBES_CONFIG=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "ENABLE_CCACHE=$(grep "^ENABLE_CCACHE=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
+        echo "REMOVE_UNUSED_PACKAGES=$(grep "^REMOVE_UNUSED_PACKAGES=" $CONFIG_ENV | cut -d "=" -f 2)" >> $GITHUB_ENV
 
     - name: Remove unused packages
       if: env.REMOVE_UNUSED_PACKAGES == true
